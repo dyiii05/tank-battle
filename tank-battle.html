@@ -220,28 +220,29 @@ class Tank {
     ctx.rotate(angle);
 
     const hs = this.size / 2;
-    const bodyLen = this.size * 0.65;
-    const bodyW = this.size * 0.55;
+    const bodyW = this.size * 0.5;
+    const bodyH = this.size * 0.6;
+    const trackW = this.size * 0.22;
 
-    // Tracks
+    // Tracks (vertical strips on left and right)
     ctx.fillStyle = '#333';
-    ctx.fillRect(-hs, -hs, this.size, bodyW * 0.35);
-    ctx.fillRect(-hs, hs - bodyW * 0.35, this.size, bodyW * 0.35);
-
-    // Body
-    ctx.fillStyle = this.color;
-    ctx.fillRect(-bodyLen/2, -bodyW/2, bodyLen, bodyW);
-
-    // Turret
-    ctx.fillStyle = this.isPlayer ? '#4fc3f7' : '#ff8a65';
-    ctx.fillRect(0, -3, hs * 1.1, 6);
+    ctx.fillRect(-hs, -hs, trackW, this.size);
+    ctx.fillRect(hs - trackW, -hs, trackW, this.size);
 
     // Track details
     ctx.fillStyle = '#555';
     for (let i = -hs + 4; i < hs; i += 6) {
-      ctx.fillRect(i, -hs, 2, 3);
-      ctx.fillRect(i, hs - 3, 2, 3);
+      ctx.fillRect(-hs, i, trackW, 3);
+      ctx.fillRect(hs - trackW, i, trackW, 3);
     }
+
+    // Body (centered)
+    ctx.fillStyle = this.color;
+    ctx.fillRect(-bodyW/2, -bodyH/2, bodyW, bodyH);
+
+    // Turret/barrel pointing UP (negative y)
+    ctx.fillStyle = this.isPlayer ? '#4fc3f7' : '#ff8a65';
+    ctx.fillRect(-3, -hs * 1.1, 6, hs * 1.1);
 
     ctx.restore();
   }
